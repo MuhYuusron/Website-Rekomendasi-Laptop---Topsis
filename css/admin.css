@@ -1,0 +1,184 @@
+/* admin.css — neo-brutalism */
+
+.admin-wrap { padding: 2rem 0 4rem; min-height: calc(100vh - var(--nav-h)); }
+
+/* 3D Animated Background — Admin Panel */
+.adm-floor { bottom: -16%; height: 55%; opacity: .7; }
+.adm-cube.adc-1 {
+  --sz: 36px; --c-front: var(--yellow); --c-side: #E5BC2E; --c-top: #FFF099;
+  left: 2%; top: 10%;
+  animation: cube-spin-a 16s linear infinite;
+}
+.adm-cube.adc-2 {
+  --sz: 32px; --c-front: #4D96FF; --c-side: #2E6FD1; --c-top: #9BC3FF;
+  right: 2.5%; top: 20%;
+  animation: cube-spin-b 14s linear infinite;
+}
+.adm-cube.adc-3 {
+  --sz: 28px; --c-front: #6BCB77; --c-side: #47A853; --c-top: #A9E8B5;
+  left: 2.5%; bottom: 14%;
+  animation: cube-spin-a 13s linear infinite reverse;
+}
+.adm-bars { right: 2.5%; bottom: 16%; opacity: .18; }
+.adm-ring {
+  width: 120px; height: 120px;
+  right: 4%; top: 6%;
+  opacity: .16;
+  animation: ring-spin 15s linear infinite;
+}
+.adm-cross-1 { left: 6%; top: 38%; animation: float-tilt 7s ease-in-out infinite; }
+.adm-cross-2 { right: 6%; top: 52%; font-size: 2.6rem; animation: float-tilt 8s ease-in-out infinite reverse; }
+
+.admin-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  gap            : 1rem;
+  flex-wrap      : wrap;
+  margin-bottom  : 1.6rem;
+  padding-top    : .5rem;
+}
+.admin-title {
+  font-size    : clamp(1.4rem, 4vw, 1.8rem);
+  font-weight  : 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+.admin-sub { color: var(--muted); font-size: .85rem; margin-top: .25rem; font-weight: 500; }
+.admin-header-actions { display: flex; gap: .8rem; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
+
+/* Stats */
+.admin-stats {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap                  : 1.1rem;
+  margin-bottom        : 1.6rem;
+  align-items          : stretch;
+}
+.stat-card {
+  background    : var(--paper);
+  border        : var(--b2);
+  box-shadow    : var(--sh);
+  padding       : 1.2rem 1.1rem;
+  display       : flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stat-card:nth-child(1) { background: var(--yellow); }
+.stat-card:nth-child(3) { background: #A9E8B5; }
+.stat-card:nth-child(4) { background: #BFD7FF; }
+.stat-card-num {
+  font-size    : 1.8rem;
+  font-weight  : 800;
+  line-height  : 1;
+  letter-spacing: -1px;
+}
+.stat-card-label {
+  font-size    : .7rem;
+  font-weight  : 800;
+  margin-top   : .3rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* Toolbar */
+.admin-toolbar {
+  display      : flex;
+  gap          : .9rem;
+  flex-wrap    : wrap;
+  margin-bottom: 1.2rem;
+  align-items  : center;
+}
+.search-wrap { position: relative; flex: 1; min-width: 220px; }
+.search-icon {
+  position     : absolute;
+  left         : .75rem;
+  top          : 50%;
+  transform    : translateY(-50%);
+  color        : var(--ink);
+  pointer-events: none;
+}
+.search-wrap input {
+  width        : 100%;
+  padding      : .55rem .75rem .55rem 2.4rem;
+  border       : var(--b2);
+  background   : var(--paper);
+  font-size    : .875rem;
+  font-weight  : 600;
+  outline      : none;
+  font-family  : inherit;
+  box-shadow    : 3px 3px 0 var(--ink);
+}
+.search-wrap input:focus { background: var(--yellow); }
+
+.admin-toolbar select {
+  padding      : .55rem .75rem;
+  border       : var(--b2);
+  font-size    : .875rem;
+  font-weight  : 700;
+  outline      : none;
+  font-family  : inherit;
+  background   : var(--paper);
+  box-shadow    : 3px 3px 0 var(--ink);
+}
+
+/* Table */
+.admin-table-wrap { margin-bottom: .8rem; }
+.admin-table-wrap tbody td .btn { padding: .3rem .7rem; font-size: .7rem; }
+
+.kat-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+.admin-count {
+  display      : inline-block;
+  font-size    : .75rem;
+  font-weight  : 800;
+  text-transform: uppercase;
+  background   : var(--ink);
+  color        : var(--yellow);
+  border       : var(--b1);
+  padding      : .25rem .7rem;
+}
+
+/* Modal grid */
+.modal-grid {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 0 1rem;
+}
+.modal-full { grid-column: 1 / -1; }
+
+/* Kategori checkboxes */
+.kat-checks { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .35rem; }
+.kc {
+  display      : flex;
+  align-items  : center;
+  gap          : .4rem;
+  font-size    : .78rem;
+  font-weight  : 800;
+  text-transform: uppercase;
+  background   : var(--paper);
+  border       : var(--b2);
+  padding      : .35rem .7rem;
+  cursor       : pointer;
+}
+.kc:has(input:checked) { background: var(--yellow); }
+.kc input { display: none; }
+
+.req { color: var(--red); margin-left: .15rem; }
+
+.modal-error {
+  flex      : 1;
+  font-size : .78rem;
+  font-weight: 700;
+  color     : var(--ink);
+  background: #FFB3B8;
+  border    : var(--b1);
+  padding   : .3rem .7rem;
+  min-height: 1.5rem;
+  align-self: center;
+}
+.modal-error:empty { display: none; }
+
+@media (max-width: 640px) {
+  .modal-grid { grid-template-columns: 1fr; }
+}

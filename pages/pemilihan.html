@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pilih Laptop — PilihLap</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/pemilihan.css"/>
+</head>
+<body class="page-body">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="nav-logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span>
+      <span class="nav-logo-text">PilihLap</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html" class="nav-link">Beranda</a></li>
+      <li><a href="pemilihan.html" class="nav-link">Pilih Laptop</a></li>
+      <li><a href="perhitungan.html" class="nav-link">Cara Hitung</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="pemilihan.html" class="btn-nav-cta">Mulai Sekarang</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="pil-wrap">
+
+  <!-- WIZARD HEADER -->
+  <div class="wizard-header">
+    <div class="container">
+      <div class="wiz-steps">
+        <div class="wiz-step active" id="wiz1">
+          <div class="wiz-num">1</div>
+          <span>Kategori</span>
+        </div>
+        <div class="wiz-line" id="wl1"></div>
+        <div class="wiz-step" id="wiz2">
+          <div class="wiz-num">2</div>
+          <span>Budget</span>
+        </div>
+        <div class="wiz-line" id="wl2"></div>
+        <div class="wiz-step" id="wiz3">
+          <div class="wiz-num">3</div>
+          <span>Hasil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pil-stage-wrap sec-has-3d">
+    <div class="sec-3d-bg bg-pemilihan" aria-hidden="true">
+      <div class="bg-grid-floor pil-floor"></div>
+      <div class="bg-cube pil-cube pc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube pil-cube pc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube pil-cube pc-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-ring pil-ring"></div>
+      <div class="bg-float-tile pil-tile pt-1"></div>
+      <div class="bg-float-tile pil-tile pt-2"></div>
+      <div class="bg-cross pil-cross-1">+</div>
+      <div class="bg-cross pil-cross-2">+</div>
+    </div>
+
+    <div class="container pil-container">
+
+    <!-- STEP 1: KATEGORI -->
+    <section class="pil-page" id="page-1">
+      <div class="pil-page-header pil-hero-banner">
+        <div class="pil-hero-cartoon" aria-hidden="true">
+          <svg class="pil-ask-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bayangan lantai -->
+            <ellipse cx="160" cy="176" rx="112" ry="9" fill="#111" opacity=".14"/>
+
+            <!-- Garis kecepatan / aura ide -->
+            <g class="pa-sparkles">
+              <path class="pa-spark-1" d="M72 28 L75 35 L82 38 L75 41 L72 48 L69 41 L62 38 L69 35 Z" fill="#FFDC58" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+              <path class="pa-spark-2" d="M250 36 L252.5 41 L258 43.5 L252.5 46 L250 51 L247.5 46 L242 43.5 L247.5 41 Z" fill="#6BCB77" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle class="pa-dot-float" cx="278" cy="78" r="4" fill="#FF6B6B" stroke="#111" stroke-width="1.8"/>
+              <circle class="pa-dot-float-2" cx="44" cy="96" r="4" fill="#4D96FF" stroke="#111" stroke-width="1.8"/>
+            </g>
+
+            <!-- Opsi Laptop Kiri (kuning) -->
+            <g class="pa-lap-left">
+              <g transform="translate(26 102) rotate(-8)">
+                <rect x="0" y="0" width="58" height="38" rx="4" fill="#FFDC58" stroke="#111" stroke-width="2.6"/>
+                <rect x="5" y="5" width="48" height="28" rx="2" fill="#111"/>
+                <rect x="10" y="11" width="22" height="4" rx="1" fill="#FFDC58"/>
+                <rect x="10" y="18" width="36" height="3" rx="1" fill="#6BCB77"/>
+                <rect x="10" y="24" width="28" height="3" rx="1" fill="#BFD7FF"/>
+                <rect x="-6" y="38" width="70" height="7" rx="3" fill="#FFFDF5" stroke="#111" stroke-width="2.4"/>
+              </g>
+              <!-- Tag harga mini -->
+              <g transform="translate(18 90) rotate(-14)">
+                <rect x="0" y="0" width="26" height="15" rx="3" fill="#FF6B6B" stroke="#111" stroke-width="2"/>
+                <text x="13" y="11" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="8" fill="#FFFDF5">Rp?</text>
+              </g>
+            </g>
+
+            <!-- Opsi Laptop Kanan (biru) -->
+            <g class="pa-lap-right">
+              <g transform="translate(234 100) rotate(9)">
+                <rect x="0" y="0" width="58" height="38" rx="4" fill="#4D96FF" stroke="#111" stroke-width="2.6"/>
+                <rect x="5" y="5" width="48" height="28" rx="2" fill="#111"/>
+                <rect x="10" y="11" width="32" height="4" rx="1" fill="#4D96FF"/>
+                <rect x="10" y="18" width="24" height="3" rx="1" fill="#FFDC58"/>
+                <rect x="10" y="24" width="36" height="3" rx="1" fill="#FF6B6B"/>
+                <rect x="-6" y="38" width="70" height="7" rx="3" fill="#FFFDF5" stroke="#111" stroke-width="2.4"/>
+              </g>
+              <!-- Badge rating mini -->
+              <g transform="translate(268 86) rotate(12)">
+                <rect x="0" y="0" width="26" height="15" rx="3" fill="#6BCB77" stroke="#111" stroke-width="2"/>
+                <text x="13" y="11" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="8" fill="#111">TOP</text>
+              </g>
+            </g>
+
+            <!-- Bubble Pertanyaan Kiri: "?" -->
+            <g class="pa-q-left">
+              <circle cx="96" cy="54" r="14" fill="#FFDC58" stroke="#111" stroke-width="2.5"/>
+              <text x="96" y="60" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="18" fill="#111">?</text>
+            </g>
+
+            <!-- Bubble Rekomendasi Kanan atas -->
+            <g class="pa-bubble">
+              <rect x="190" y="14" width="110" height="38" rx="8" fill="#FFFDF5" stroke="#111" stroke-width="2.6"/>
+              <polygon points="198,52 212,52 192,66" fill="#FFFDF5" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="197" y="48" width="16" height="6" fill="#FFFDF5"/>
+              <text x="245" y="31" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="10.5" fill="#111" letter-spacing=".2">PILIH MANA YA?</text>
+              <!-- Titik mengetik animasi -->
+              <circle class="pa-td-1" cx="231" cy="42" r="3" fill="#FF6B6B" stroke="#111" stroke-width="1.2"/>
+              <circle class="pa-td-2" cx="245" cy="42" r="3" fill="#FFDC58" stroke="#111" stroke-width="1.2"/>
+              <circle class="pa-td-3" cx="259" cy="42" r="3" fill="#4D96FF" stroke="#111" stroke-width="1.2"/>
+            </g>
+
+            <!-- Karakter Orang Berpikir / Minta Rekomendasi -->
+            <g class="pa-person">
+              <!-- Badan / jaket -->
+              <path d="M118 172 C118 134, 134 118, 160 118 C186 118, 202 134, 202 172 Z" fill="#4D96FF" stroke="#111" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Kaos dalam putih + kerah -->
+              <path d="M145 118 L160 144 L175 118 Z" fill="#FFFDF5" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Garis jaket -->
+              <line x1="160" y1="144" x2="160" y2="172" stroke="#111" stroke-width="2.4"/>
+              <!-- Lencana laptop di dada -->
+              <rect x="172" y="138" width="16" height="12" rx="2" fill="#FFDC58" stroke="#111" stroke-width="2"/>
+              <rect x="175.5" y="140.5" width="9" height="5.5" rx=".8" fill="#111"/>
+              <line x1="174" y1="147.5" x2="186" y2="147.5" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+
+              <!-- Kepala (miring berpikir) -->
+              <g class="pa-head">
+                <!-- Leher -->
+                <rect x="151" y="106" width="18" height="16" rx="4" fill="#FFD6B0" stroke="#111" stroke-width="2.4"/>
+                <!-- Telinga -->
+                <circle cx="129" cy="84" r="7" fill="#FFD6B0" stroke="#111" stroke-width="2.5"/>
+                <circle cx="191" cy="84" r="7" fill="#FFD6B0" stroke="#111" stroke-width="2.5"/>
+                <!-- Wajah -->
+                <circle cx="160" cy="82" r="30" fill="#FFD6B0" stroke="#111" stroke-width="2.8"/>
+                <!-- Rambut stylish -->
+                <path d="M131 76 C130 48, 186 44, 190 74 C182 62, 170 60, 158 64 C146 68, 136 66, 131 76 Z" fill="#1E293B" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M148 53 C152 44, 166 43, 170 52" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Alis naik penasaran -->
+                <path class="pa-brow-l" d="M142 71 Q149 66 155 71" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="pa-brow-r" d="M165 69 Q172 64 179 69" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+
+                <!-- Pipi -->
+                <ellipse cx="141" cy="92" rx="5.5" ry="3" fill="#FF8FA3" opacity=".7"/>
+                <ellipse cx="179" cy="92" rx="5.5" ry="3" fill="#FF8FA3" opacity=".7"/>
+
+                <!-- Mata melirik ke opsi laptop & berkedip -->
+                <g class="pa-eyes">
+                  <ellipse cx="149" cy="82" rx="4.2" ry="4.5" fill="#FFFDF5" stroke="#111" stroke-width="2"/>
+                  <ellipse cx="171" cy="82" rx="4.2" ry="4.5" fill="#FFFDF5" stroke="#111" stroke-width="2"/>
+                  <g class="pa-pupils">
+                    <circle cx="150.5" cy="81" r="2.3" fill="#111"/>
+                    <circle cx="172.5" cy="81" r="2.3" fill="#111"/>
+                    <circle cx="151.3" cy="80" r=".8" fill="#FFF"/>
+                    <circle cx="173.3" cy="80" r=".8" fill="#FFF"/>
+                  </g>
+                </g>
+
+                <!-- Mulut kecil penasaran / bingung lucu -->
+                <path d="M155 96 Q160 93 165 97" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Tangan kiri menunjuk ke arah laptop -->
+              <g class="pa-arm-point">
+                <path d="M124 148 L96 132" stroke="#111" stroke-width="19" stroke-linecap="round"/>
+                <path d="M124 148 L96 132" stroke="#4D96FF" stroke-width="13.5" stroke-linecap="round"/>
+                <circle cx="94" cy="130" r="8" fill="#FFD6B0" stroke="#111" stroke-width="2.5"/>
+                <path d="M90 125 L83 121" stroke="#111" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M90 125 L83 121" stroke="#FFD6B0" stroke-width="2.8" stroke-linecap="round"/>
+              </g>
+
+              <!-- Tangan kanan pegang dagu (berpikir) -->
+              <g class="pa-hand-chin">
+                <path d="M188 144 C192 128, 182 114, 170 107" fill="none" stroke="#111" stroke-width="17" stroke-linecap="round"/>
+                <path d="M188 144 C192 128, 182 114, 170 107" fill="none" stroke="#4D96FF" stroke-width="11.5" stroke-linecap="round"/>
+                <circle cx="168" cy="106" r="8" fill="#FFD6B0" stroke="#111" stroke-width="2.5"/>
+                <path d="M164 102 L160 96" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="pil-hero-text">
+          <div class="pil-hero-badge">Asisten Rekomendasi TOPSIS</div>
+          <h1>Laptop kamu buat apa?</h1>
+          <p>Bingung pilih laptop yang pas? Pilih satu kategori yang paling sesuai, nanti sistem menyesuaikan bobot kriteria secara otomatis.</p>
+        </div>
+      </div>
+      <div class="kat-grid" id="kat-grid"></div>
+      <div class="kat-preview-panel hidden" id="kat-preview-panel" aria-live="polite"></div>
+      <div class="pil-footer">
+        <button class="btn btn-primary btn-lg" id="btn-next-1" onclick="keStep2()" disabled>Lanjut</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: BUDGET -->
+    <section class="pil-page hidden" id="page-2">
+      <div class="pil-page-header">
+        <h1>Berapa budgetmu?</h1>
+        <p>Geser untuk menentukan batas harga maksimum laptop yang kamu cari.</p>
+      </div>
+      <div class="budget-wrap">
+        <div class="budget-num" id="budget-display">Rp 15 Juta</div>
+        <div class="budget-slider-wrap">
+          <input type="range" id="slider-budget" min="5" max="35" value="15" step="0.5" oninput="updateBudget()"/>
+          <div class="slider-labels"><span>Rp 5 Jt</span><span>Rp 35 Jt</span></div>
+        </div>
+        <div class="budget-count-wrap" id="budget-count"></div>
+      </div>
+      <div class="pil-footer">
+        <button class="btn btn-ghost" onclick="keStep1()">Kembali</button>
+        <button class="btn btn-primary btn-lg" onclick="keStep3()">Cari Laptop</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: HASIL -->
+    <section class="pil-page hidden" id="page-3">
+      <div class="result-summary" id="result-summary"></div>
+      <div id="result-top"></div>
+      <div class="result-others-label">Pilihan Lain</div>
+      <div class="result-others" id="result-others"></div>
+      <div class="detail-toggle-wrap">
+        <button class="btn btn-ghost btn-sm" id="btn-detail" onclick="toggleDetail()">Lihat Detail Perhitungan TOPSIS</button>
+      </div>
+      <div class="detail-panel hidden" id="detail-panel">
+        <div class="detail-tabs">
+          <button class="dtab active" onclick="switchTab('dt-ranking',this)">Ranking</button>
+          <button class="dtab" onclick="switchTab('dt-norm',this)">Normalisasi</button>
+          <button class="dtab" onclick="switchTab('dt-bobot',this)">Terbobot</button>
+          <button class="dtab" onclick="switchTab('dt-ideal',this)">Solusi Ideal</button>
+          <button class="dtab" onclick="switchTab('dt-jarak',this)">Jarak</button>
+        </div>
+        <div class="detail-body">
+          <div id="dt-ranking" class="dtab-content"></div>
+          <div id="dt-norm"    class="dtab-content hidden"></div>
+          <div id="dt-bobot"   class="dtab-content hidden"></div>
+          <div id="dt-ideal"   class="dtab-content hidden"></div>
+          <div id="dt-jarak"   class="dtab-content hidden"></div>
+        </div>
+      </div>
+      <div class="pil-footer">
+        <button class="btn btn-ghost" onclick="keStep2()">Ubah Budget</button>
+        <button class="btn btn-primary" onclick="resetPil()">Mulai Ulang</button>
+      </div>
+    </section>
+
+  </div>
+  </div>
+</main>
+
+<div class="loading-overlay" id="loading">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p>Menghitung dengan TOPSIS…</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p><strong>PilihLap</strong> &mdash; Sistem Rekomendasi Berbasis TOPSIS</p>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/topsis.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/cartoons.js"></script>
+<script src="../js/pemilihan.js"></script>
+</body>
+</html>

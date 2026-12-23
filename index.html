@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PilihLap — Temukan Laptop Terbaik untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/index.css"/>
+</head>
+<body class="page-body">
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span>
+      <span class="nav-logo-text">PilihLap</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="pages/pemilihan.html" class="nav-link">Pilih Laptop</a></li>
+      <li><a href="pages/perhitungan.html" class="nav-link">Cara Hitung</a></li>
+      <li><a href="pages/admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="pages/pemilihan.html" class="btn-nav-cta">Mulai Sekarang</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-3d-floor"></div>
+    <div class="hero-accent a1"></div>
+    <div class="hero-accent a2"></div>
+    <div class="bg-cube hero-cube hc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube hero-cube hc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube hero-cube hc-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-ring hero-ring"></div>
+    <div class="bg-cross hero-cross-1">+</div>
+    <div class="bg-cross hero-cross-2">+</div>
+  </div>
+
+  <div class="hero-inner container">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Sistem Pendukung Keputusan
+      </div>
+      <h1 class="hero-title">
+        Temukan<br>
+        <span class="hero-hl">laptop terbaik</span><br>
+        untukmu.
+      </h1>
+      <p class="hero-desc">
+        Metode TOPSIS membandingkan laptop secara ilmiah — 6 kriteria,
+        5 kategori pengguna, bukan sekadar feeling.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/pemilihan.html" class="btn btn-primary btn-xl">Mulai Memilih</a>
+        <a href="pages/perhitungan.html" class="btn btn-ghost btn-xl">Cara Kerja</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">22+</span><span class="stat-label">Laptop</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">Kriteria</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Kategori</span></div>
+      </div>
+    </div>
+
+    <!-- 3D Laptop CSS -->
+    <div class="laptop-scene" id="laptop-scene">
+      <div class="laptop-wrap" id="laptop-wrap">
+        <div class="laptop" id="laptop-3d">
+          <div class="laptop-lid">
+            <div class="laptop-screen">
+              <div class="screen-topbar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="screen-body">
+                <p class="sc-label">Hasil TOPSIS</p>
+                <div class="sc-row rank1">
+                  <span class="sc-num">#1</span>
+                  <div class="sc-info">
+                    <span class="sc-name">Dell XPS 15</span>
+                    <div class="sc-bar"><div class="sc-fill" style="width:92%"></div></div>
+                  </div>
+                  <span class="sc-pct">92%</span>
+                </div>
+                <div class="sc-row rank2">
+                  <span class="sc-num">#2</span>
+                  <div class="sc-info">
+                    <span class="sc-name">MacBook Pro M3</span>
+                    <div class="sc-bar"><div class="sc-fill" style="width:78%"></div></div>
+                  </div>
+                  <span class="sc-pct">78%</span>
+                </div>
+                <div class="sc-row rank3">
+                  <span class="sc-num">#3</span>
+                  <div class="sc-info">
+                    <span class="sc-name">ASUS ROG Strix</span>
+                    <div class="sc-bar"><div class="sc-fill" style="width:65%"></div></div>
+                  </div>
+                  <span class="sc-pct">65%</span>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-cam"></div>
+          </div>
+          <div class="laptop-hinge"></div>
+          <div class="laptop-base">
+            <div class="laptop-kb">
+              <div class="kb-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="kb-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="kb-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="kb-row"><span class="kb-space"></span></div>
+            </div>
+            <div class="laptop-pad"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section class="section sec-has-3d" id="fitur">
+  <div class="sec-3d-bg bg-fitur" aria-hidden="true">
+    <div class="fitur-plane"></div>
+    <div class="bg-cube f-cube fc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube f-cube fc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fitur-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="fitur-chip-tile ft-1"></div>
+    <div class="fitur-chip-tile ft-2"></div>
+  </div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="section-label">Mengapa PilihLap</div>
+      <h2 class="section-title">Berbeda dari sekadar review biasa</h2>
+    </div>
+    <div class="feat-layout">
+      <div class="features-grid">
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:var(--yellow)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="feat-title">Berbasis Data</h3>
+          <p class="feat-desc">Setiap rekomendasi dihitung secara matematis menggunakan algoritma TOPSIS yang terstruktur dan transparan.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:#A9E8B5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3 class="feat-title">Disesuaikan Kebutuhanmu</h3>
+          <p class="feat-desc">Pilih kategori penggunaan dan sistem menyesuaikan bobot kriteria secara otomatis.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:#BFD7FF">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <h3 class="feat-title">Perhitungan Transparan</h3>
+          <p class="feat-desc">Lihat setiap langkah — normalisasi, pembobotan, solusi ideal, hingga nilai akhir.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:#FFB3B8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3 class="feat-title">Data Bisa Dikelola</h3>
+          <p class="feat-desc">Admin panel untuk menambah, mengubah, atau menghapus data laptop kapan saja.</p>
+        </div>
+      </div>
+
+      <!-- 3D Chip visual -->
+      <div class="feat-visual reveal">
+        <div class="chip-scene">
+          <div class="chip-body">
+            <div class="chip-face chip-top">
+              <div class="chip-label">TOPSIS</div>
+              <div class="chip-grid">
+                <span></span><span></span><span></span>
+                <span></span><span class="chip-core"></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="chip-face chip-right"></div>
+            <div class="chip-face chip-bottom"></div>
+            <div class="chip-face chip-left"></div>
+            <div class="chip-face chip-front"><div class="chip-label">CPU</div></div>
+            <div class="chip-face chip-back"></div>
+          </div>
+          <div class="chip-pins pins-top"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="chip-pins pins-bottom"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="chip-pins pins-left"><span></span><span></span><span></span><span></span></div>
+          <div class="chip-pins pins-right"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="chip-caption">
+          <strong>Algoritma TOPSIS</strong><br>
+          Menghitung jarak ke solusi ideal
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section class="section bg-dark sec-has-3d" id="kategori">
+  <div class="sec-3d-bg bg-kategori" aria-hidden="true">
+    <div class="kat-3d-floor"></div>
+    <div class="kat-horizon-glow"></div>
+    <div class="bg-cube k-cube kc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube k-cube kc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube k-cube kc-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="kat-shard ks-1"></div>
+    <div class="kat-shard ks-2"></div>
+    <div class="bg-ring kat-ring"></div>
+  </div>
+  <div class="container">
+    <div class="sec-head sec-head-dark reveal">
+      <div class="section-label label-inv">Kategori Pengguna</div>
+      <h2 class="section-title title-inv">Siapa kamu?</h2>
+      <p class="section-sub sub-inv">Tiap kategori punya bobot kriteria berbeda sehingga hasilnya relevan untukmu.</p>
+    </div>
+    <div class="kat-layout">
+      <div class="kategori-grid">
+        <a href="pages/pemilihan.html?profil=kuliah" class="kat-card reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="kat-label">Kuliah / Pelajar</div>
+          <div class="kat-desc">Prioritas harga, baterai, ringan</div>
+        </a>
+        <a href="pages/pemilihan.html?profil=office" class="kat-card reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <div class="kat-label">Kerja / Office</div>
+          <div class="kat-desc">Prioritas performa &amp; mobilitas</div>
+        </a>
+        <a href="pages/pemilihan.html?profil=desain_ringan" class="kat-card reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div class="kat-label">Desain Grafis</div>
+          <div class="kat-desc">Prioritas RAM &amp; layar</div>
+        </a>
+        <a href="pages/pemilihan.html?profil=desain" class="kat-card reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="kat-label">Desain Profesional</div>
+          <div class="kat-desc">Prioritas GPU &amp; prosesor</div>
+        </a>
+        <a href="pages/pemilihan.html?profil=gaming" class="kat-card reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div class="kat-label">Gaming</div>
+          <div class="kat-desc">Prioritas GPU &amp; performa</div>
+        </a>
+        <a href="pages/pemilihan.html?profil=all" class="kat-card kat-all reveal">
+          <div class="kat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="kat-label">Semua</div>
+          <div class="kat-desc">Bobot seimbang</div>
+        </a>
+      </div>
+
+      <!-- 3D Monitor visual -->
+      <div class="monitor-scene reveal">
+        <div class="monitor-wrap">
+          <div class="monitor">
+            <div class="monitor-screen">
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-content">
+                <div class="mon-bar">
+                  <span class="mon-dot"></span><span class="mon-dot"></span><span class="mon-dot"></span>
+                </div>
+                <div class="mon-cards">
+                  <div class="mon-card mc-y">Kuliah</div>
+                  <div class="mon-card mc-b">Office</div>
+                  <div class="mon-card mc-g">Desain</div>
+                  <div class="mon-card mc-r">Gaming</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="monitor-neck"></div>
+          <div class="monitor-stand"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="section sec-has-3d" id="cara-kerja">
+  <div class="sec-3d-bg bg-steps" aria-hidden="true">
+    <div class="steps-blueprint"></div>
+    <div class="steps-stair">
+      <span class="st-1"></span>
+      <span class="st-2"></span>
+      <span class="st-3"></span>
+    </div>
+    <div class="step-card-bg scb-1"></div>
+    <div class="step-card-bg scb-2"></div>
+    <div class="bg-cube s-cube sc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="section-label">Cara Kerja</div>
+      <h2 class="section-title">Tiga langkah mudah</h2>
+    </div>
+    <div class="steps-layout">
+      <div class="steps-row">
+        <div class="step-item reveal">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Pilih Kategori</h3>
+          <p class="step-desc">Tentukan untuk apa laptop digunakan — sistem otomatis menyesuaikan bobot kriteria.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Atur Budget</h3>
+          <p class="step-desc">Geser slider untuk menentukan batas harga maksimum yang kamu siapkan.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">3</div>
+          <h3 class="step-title">Lihat Hasil</h3>
+          <p class="step-desc">TOPSIS menghitung dan menampilkan laptop terbaik beserta detail perhitungan.</p>
+        </div>
+      </div>
+
+      <!-- 3D Clipboard visual -->
+      <div class="clipboard-scene reveal">
+        <div class="clipboard">
+          <div class="cb-clip"></div>
+          <div class="cb-body">
+            <div class="cb-row cb-done">
+              <div class="cb-check">&#10003;</div>
+              <div class="cb-line"></div>
+            </div>
+            <div class="cb-row cb-done">
+              <div class="cb-check">&#10003;</div>
+              <div class="cb-line"></div>
+            </div>
+            <div class="cb-row">
+              <div class="cb-box"></div>
+              <div class="cb-line cb-line-sm"></div>
+            </div>
+            <div class="cb-row">
+              <div class="cb-box"></div>
+              <div class="cb-line cb-line-sm"></div>
+            </div>
+            <div class="cb-divider"></div>
+            <div class="cb-result">
+              <span class="cb-res-label">TOPSIS</span>
+              <div class="cb-bar"><div class="cb-bar-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-3 reveal">
+      <a href="pages/pemilihan.html" class="btn btn-primary btn-lg">Coba Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section sec-has-3d reveal">
+  <div class="sec-3d-bg bg-cta" aria-hidden="true">
+    <div class="cta-3d-grid"></div>
+    <div class="bg-cube c-cube cc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube c-cube cc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cta-diamond cd-1"></div>
+    <div class="cta-diamond cd-2"></div>
+  </div>
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-visual">
+        <div class="mini-laptop">
+          <div class="ml-lid">
+            <div class="ml-screen">
+              <div class="ml-bar"></div>
+              <div class="ml-line"></div>
+              <div class="ml-line ml-line-sm"></div>j
+              <div class="ml-line"></div>
+            </div>
+          </div>
+          <div class="ml-base"></div>
+        </div>
+      </div>
+      <div class="cta-text">
+        <h2>Sudah tahu mau pakai untuk apa?</h2>
+        <p>Dapatkan rekomendasi berbasis data dalam hitungan detik.</p>
+        <a href="pages/pemilihan.html" class="btn btn-primary btn-lg mt-2">Mulai Memilih</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span>
+        <strong>PilihLap</strong>
+      </div>
+      <p class="footer-credit">Project by <strong>Yusron</strong></p>
+      <p class="footer-copy">Sistem Rekomendasi Berbasis TOPSIS &copy; 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

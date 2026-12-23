@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — PilihLap</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+</head>
+<body class="page-body">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="nav-logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span>
+      <span class="nav-logo-text">PilihLap</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html" class="nav-link">Beranda</a></li>
+      <li><a href="pemilihan.html" class="nav-link">Pilih Laptop</a></li>
+      <li><a href="perhitungan.html" class="nav-link">Cara Hitung</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="pemilihan.html" class="btn-nav-cta">Mulai Sekarang</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="admin-wrap sec-has-3d">
+  <div class="sec-3d-bg bg-admin" aria-hidden="true">
+    <div class="bg-grid-floor adm-floor"></div>
+    <div class="bg-cube adm-cube adc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube adm-cube adc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube adm-cube adc-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-bars-3d adm-bars"><span></span><span></span><span></span><span></span></div>
+    <div class="bg-ring adm-ring"></div>
+    <div class="bg-cross adm-cross-1">+</div>
+    <div class="bg-cross adm-cross-2">+</div>
+  </div>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">Admin Panel</h1>
+        <p class="admin-sub">Kelola data laptop yang digunakan untuk perhitungan TOPSIS.</p>
+      </div>
+      <div class="admin-header-actions">
+        <button class="btn btn-ghost btn-sm" onclick="resetData()">Reset ke Default</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal()">+ Tambah Laptop</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <!-- TOOLBAR -->
+    <div class="admin-toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Cari nama laptop atau merek…" oninput="filterTable()"/>
+      </div>
+      <select id="filter-kat" onchange="filterTable()">
+        <option value="">Semua Kategori</option>
+        <option value="kuliah">Kuliah</option>
+        <option value="office">Office</option>
+        <option value="desain_ringan">Desain Grafis</option>
+        <option value="desain">Desain Profesional</option>
+        <option value="gaming">Gaming</option>
+      </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="admin-table-wrap table-wrap">
+      <table id="admin-table">
+        <thead>
+          <tr>
+            <th class="tc">No</th>
+            <th>Nama Laptop</th>
+            <th>Merek</th>
+            <th class="tr">Harga</th>
+            <th class="tr">RAM</th>
+            <th class="tr">Storage</th>
+            <th class="tr">Prosesor</th>
+            <th class="tr">Berat</th>
+            <th class="tr">Baterai</th>
+            <th>Kategori</th>
+            <th class="tc">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+    </div>
+    <div class="admin-count" id="admin-count"></div>
+
+  </div>
+</main>
+
+<!-- MODAL ADD / EDIT -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Tambah Laptop</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="f-id"/>
+      <div class="modal-grid">
+        <div class="field-group modal-full">
+          <label>Nama Laptop <span class="req">*</span></label>
+          <input type="text" id="f-nama" placeholder="ASUS VivoBook 15 (X1504)"/>
+        </div>
+        <div class="field-group">
+          <label>Merek <span class="req">*</span></label>
+          <select id="f-merek">
+            <option value="">Pilih merek…</option>
+            <option>ASUS</option><option>Acer</option><option>HP</option>
+            <option>Dell</option><option>Lenovo</option><option>MSI</option>
+            <option>Apple</option><option>Xiaomi</option><option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Harga (Juta Rp) <span class="req">*</span></label>
+          <input type="number" id="f-harga" step="0.1" min="0" placeholder="10.5"/>
+        </div>
+        <div class="field-group">
+          <label>RAM (GB) <span class="req">*</span></label>
+          <select id="f-ram">
+            <option value="">Pilih…</option>
+            <option value="4">4 GB</option><option value="8">8 GB</option>
+            <option value="16">16 GB</option><option value="32">32 GB</option>
+            <option value="64">64 GB</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Storage (GB) <span class="req">*</span></label>
+          <select id="f-storage">
+            <option value="">Pilih…</option>
+            <option value="128">128 GB</option><option value="256">256 GB</option>
+            <option value="512">512 GB</option><option value="1000">1 TB</option>
+            <option value="2000">2 TB</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Kecepatan Prosesor (GHz) <span class="req">*</span></label>
+          <input type="number" id="f-prosesor" step="0.1" min="0" placeholder="2.8"/>
+        </div>
+        <div class="field-group">
+          <label>Nama Prosesor</label>
+          <input type="text" id="f-prosesor-nama" placeholder="Intel Core i5-1335U"/>
+        </div>
+        <div class="field-group">
+          <label>Berat (Kg) <span class="req">*</span></label>
+          <input type="number" id="f-berat" step="0.01" min="0" placeholder="1.75"/>
+        </div>
+        <div class="field-group">
+          <label>Daya Tahan Baterai (Jam) <span class="req">*</span></label>
+          <input type="number" id="f-baterai" step="0.5" min="0" placeholder="8"/>
+        </div>
+        <div class="field-group">
+          <label>Ukuran Layar (inci)</label>
+          <input type="number" id="f-layar" step="0.1" min="0" placeholder="15.6"/>
+        </div>
+        <div class="field-group">
+          <label>GPU</label>
+          <input type="text" id="f-gpu" placeholder="NVIDIA RTX 4060"/>
+        </div>
+        <div class="field-group modal-full">
+          <label>Kategori <span class="req">*</span></label>
+          <div class="kat-checks" id="kat-checks">
+            <label class="kc"><input type="checkbox" value="kuliah"/> Kuliah</label>
+            <label class="kc"><input type="checkbox" value="office"/> Office</label>
+            <label class="kc"><input type="checkbox" value="desain_ringan"/> Desain Grafis</label>
+            <label class="kc"><input type="checkbox" value="desain"/> Desain Profesional</label>
+            <label class="kc"><input type="checkbox" value="gaming"/> Gaming</label>
+            <label class="kc"><input type="checkbox" value="video_editing"/> Video Editing</label>
+            <label class="kc"><input type="checkbox" value="3d"/> 3D Rendering</label>
+          </div>
+        </div>
+        <div class="field-group modal-full">
+          <label>Deskripsi Singkat</label>
+          <textarea id="f-deskripsi" placeholder="Deskripsi singkat laptop ini…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div id="modal-error-msg" class="modal-error"></div>
+      <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="simpanLaptop()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DELETE CONFIRM -->
+<div class="modal-backdrop" id="del-backdrop">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3>Hapus Laptop</h3>
+      <button class="modal-close" onclick="closeDelete()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Yakin ingin menghapus <strong id="del-nama"></strong>? Tindakan ini tidak bisa dibatalkan.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeDelete()">Batal</button>
+      <button class="btn btn-danger" onclick="konfirmasiHapus()">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap"></div>
+
+<footer class="site-footer">
+  <p><strong>PilihLap</strong> &mdash; Admin Panel &mdash; Data tersimpan di browser (localStorage)</p>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

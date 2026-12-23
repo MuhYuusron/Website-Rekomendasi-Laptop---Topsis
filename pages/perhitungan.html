@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cara Perhitungan TOPSIS — PilihLap</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/perhitungan.css"/>
+</head>
+<body class="page-body">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="nav-logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span>
+      <span class="nav-logo-text">PilihLap</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html" class="nav-link">Beranda</a></li>
+      <li><a href="pemilihan.html" class="nav-link">Pilih Laptop</a></li>
+      <li><a href="perhitungan.html" class="nav-link">Cara Hitung</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="pemilihan.html" class="btn-nav-cta">Mulai Sekarang</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-hero sec-has-3d">
+  <div class="sec-3d-bg bg-ph" aria-hidden="true">
+    <div class="bg-grid-floor bg-grid-floor-dark ph-floor"></div>
+    <div class="ph-horizon-glow"></div>
+    <div class="bg-cube ph-cube phc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube ph-cube phc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-cube ph-cube phc-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bg-ring ph-ring"></div>
+    <div class="bg-float-tile ph-shard ps-1"></div>
+    <div class="bg-float-tile ph-shard ps-2"></div>
+  </div>
+  <div class="container">
+    <div class="ph-label">Metode</div>
+    <h1 class="ph-title">Cara Kerja TOPSIS</h1>
+    <p class="ph-sub">
+      TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution)
+      adalah metode pengambilan keputusan multi-kriteria yang memilih alternatif
+      dengan jarak terdekat dari solusi ideal positif dan terjauh dari solusi ideal negatif.
+    </p>
+    <div class="ph-tags">
+      <span class="badge badge-blue">Multi-Criteria Decision Making</span>
+      <span class="badge badge-blue">6 Kriteria</span>
+      <span class="badge badge-blue">6 Langkah</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- RINGKASAN KRITERIA -->
+  <section class="section section-sm sec-has-3d">
+    <div class="sec-3d-bg bg-kriteria" aria-hidden="true">
+      <div class="bg-dot-plane"></div>
+      <div class="bg-cube kr-cube krc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube kr-cube krc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-bars-3d kr-bars"><span></span><span></span><span></span><span></span></div>
+      <div class="bg-float-tile kr-tile"></div>
+    </div>
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Kriteria Penilaian</div>
+        <h2 class="section-title">6 faktor yang dinilai</h2>
+      </div>
+      <div class="kriteria-grid reveal" id="kriteria-grid"></div>
+      <div class="k-legend reveal">
+        <div class="k-leg-item">
+          <span class="badge badge-green">Benefit</span>
+          <span>Semakin besar nilainya, semakin baik (RAM, storage, prosesor, baterai).</span>
+        </div>
+        <div class="k-leg-item">
+          <span class="badge badge-red">Cost</span>
+          <span>Semakin kecil nilainya, semakin baik (harga murah, berat ringan).</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGKAH-LANGKAH -->
+  <section class="section sec-has-3d" style="background:var(--surface2)">
+    <div class="sec-3d-bg bg-algo" aria-hidden="true">
+      <div class="bg-blueprint-plane"></div>
+      <div class="bg-cube algo-cube ac-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube algo-cube ac-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube algo-cube ac-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-ring algo-ring"></div>
+      <div class="bg-cross algo-cross-1">+</div>
+      <div class="bg-cross algo-cross-2">+</div>
+    </div>
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label">Algoritma</div>
+        <h2 class="section-title">6 Langkah Perhitungan</h2>
+        <p class="section-sub" style="margin:0 auto .5rem">Setiap langkah berikut dilakukan secara berurutan untuk menghasilkan ranking akhir.</p>
+      </div>
+
+      <!-- Langkah 1 -->
+      <div class="step-block reveal">
+        <div class="sb-num">1</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Matriks Keputusan (X)</h3>
+          <p class="sb-desc">Susun semua nilai alternatif dan kriteria dalam sebuah matriks. Baris = laptop, kolom = kriteria.</p>
+          <div class="formula-box">
+            X = [ x<sub>ij</sub> ] &nbsp;untuk i = 1,2,…,m &nbsp;dan j = 1,2,…,n
+          </div>
+          <div class="example-box">
+            <div class="ex-title">Contoh (3 laptop, 3 kriteria)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Laptop</th><th>C1 Harga</th><th>C2 RAM</th><th>C3 Storage</th></tr></thead>
+                <tbody>
+                  <tr><td>A1 — ASUS VivoBook</td><td class="tr">7.5</td><td class="tr">8</td><td class="tr">512</td></tr>
+                  <tr><td>A2 — HP Pavilion</td><td class="tr">10.0</td><td class="tr">16</td><td class="tr">512</td></tr>
+                  <tr><td>A3 — ASUS TUF Gaming</td><td class="tr">14.5</td><td class="tr">16</td><td class="tr">512</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 2 -->
+      <div class="step-block reveal">
+        <div class="sb-num">2</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Normalisasi Matriks (R)</h3>
+          <p class="sb-desc">Setiap nilai dibagi dengan akar kuadrat dari jumlah kuadrat seluruh nilai pada kolom yang sama. Tujuannya menyamakan skala antar kriteria.</p>
+          <div class="formula-box">
+            r<sub>ij</sub> = x<sub>ij</sub> / √(Σ x<sub>ij</sub>²)
+          </div>
+          <div class="example-box">
+            <div class="ex-title">Contoh untuk C1 (Harga)</div>
+            <div class="calc-steps">
+              <div class="calc-line">√(7.5² + 10.0² + 14.5²) = √(56.25 + 100 + 210.25) = √366.5 = <strong>19.1442</strong></div>
+              <div class="calc-line">r<sub>A1,C1</sub> = 7.5 / 19.1442 = <strong>0.3918</strong></div>
+              <div class="calc-line">r<sub>A2,C1</sub> = 10.0 / 19.1442 = <strong>0.5224</strong></div>
+              <div class="calc-line">r<sub>A3,C1</sub> = 14.5 / 19.1442 = <strong>0.7574</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 3 -->
+      <div class="step-block reveal">
+        <div class="sb-num">3</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Matriks Normalisasi Terbobot (V)</h3>
+          <p class="sb-desc">Kalikan setiap nilai ternormalisasi dengan bobot kriteria yang sudah dinormalisasi (jumlah bobot = 1). Bobot mencerminkan seberapa penting tiap kriteria.</p>
+          <div class="formula-box">
+            v<sub>ij</sub> = w<sub>j</sub> × r<sub>ij</sub> &nbsp;dengan&nbsp; Σ w<sub>j</sub> = 1
+          </div>
+          <div class="example-box">
+            <div class="ex-title">Contoh bobot profil "Kuliah" [w₁=5/24=0.2083, w₂=0.1667, w₃=0.1250, ...]</div>
+            <div class="calc-steps">
+              <div class="calc-line">v<sub>A1,C1</sub> = 0.2083 × 0.3918 = <strong>0.0816</strong></div>
+              <div class="calc-line">v<sub>A2,C1</sub> = 0.2083 × 0.5224 = <strong>0.1088</strong></div>
+              <div class="calc-line">v<sub>A3,C1</sub> = 0.2083 × 0.7574 = <strong>0.1578</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 4 -->
+      <div class="step-block reveal">
+        <div class="sb-num">4</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Solusi Ideal Positif (A⁺) dan Negatif (A⁻)</h3>
+          <p class="sb-desc">Tentukan nilai terbaik dan terburuk untuk setiap kriteria dari matriks terbobot. Hasilnya adalah dua vektor referensi.</p>
+          <div class="formula-grid">
+            <div class="formula-box">
+              <strong>A⁺ (Ideal Positif)</strong><br>
+              Benefit → ambil nilai <strong>terbesar</strong><br>
+              Cost &nbsp;&nbsp;&nbsp;→ ambil nilai <strong>terkecil</strong>
+            </div>
+            <div class="formula-box">
+              <strong>A⁻ (Ideal Negatif)</strong><br>
+              Benefit → ambil nilai <strong>terkecil</strong><br>
+              Cost &nbsp;&nbsp;&nbsp;→ ambil nilai <strong>terbesar</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 5 -->
+      <div class="step-block reveal">
+        <div class="sb-num">5</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Jarak ke Solusi Ideal (D⁺ dan D⁻)</h3>
+          <p class="sb-desc">Hitung jarak Euclidean setiap alternatif terhadap solusi ideal positif dan negatif.</p>
+          <div class="formula-grid">
+            <div class="formula-box">
+              <strong>D⁺ (jarak ke ideal positif)</strong><br>
+              D<sub>i</sub>⁺ = √ Σ (v<sub>ij</sub> − A<sub>j</sub>⁺)²
+            </div>
+            <div class="formula-box">
+              <strong>D⁻ (jarak ke ideal negatif)</strong><br>
+              D<sub>i</sub>⁻ = √ Σ (v<sub>ij</sub> − A<sub>j</sub>⁻)²
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="ex-title">Interpretasi</div>
+            <div class="calc-steps">
+              <div class="calc-line"><strong>D⁺ kecil</strong> → laptop mendekati kondisi ideal terbaik</div>
+              <div class="calc-line"><strong>D⁻ besar</strong> → laptop jauh dari kondisi terburuk</div>
+              <div class="calc-line">Keduanya diinginkan sekaligus → gabungkan di langkah 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 6 -->
+      <div class="step-block reveal">
+        <div class="sb-num">6</div>
+        <div class="sb-body">
+          <h3 class="sb-title">Nilai Preferensi (Vᵢ) dan Ranking</h3>
+          <p class="sb-desc">Hitung nilai preferensi untuk setiap alternatif. Nilai ini berkisar antara 0 dan 1. Semakin mendekati 1, semakin baik alternatif tersebut.</p>
+          <div class="formula-box formula-highlight">
+            V<sub>i</sub> = D<sub>i</sub>⁻ / (D<sub>i</sub>⁺ + D<sub>i</sub>⁻)
+          </div>
+          <div class="example-box">
+            <div class="ex-title">Interpretasi nilai Vi</div>
+            <div class="vi-scale">
+              <div class="vi-scale-bar">
+                <div class="vi-scale-fill"></div>
+              </div>
+              <div class="vi-scale-labels">
+                <span>0 — Paling buruk</span>
+                <span>0.5 — Netral</span>
+                <span>1 — Paling baik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BOBOT PER PROFIL -->
+  <section class="section sec-has-3d">
+    <div class="sec-3d-bg bg-bobot" aria-hidden="true">
+      <div class="bg-dot-plane"></div>
+      <div class="bg-cube bb-cube bbc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube bb-cube bbc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-bars-3d bb-bars"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Konfigurasi Bobot</div>
+        <h2 class="section-title">Bobot per kategori pengguna</h2>
+        <p class="section-sub">Setiap kategori memiliki konfigurasi bobot berbeda yang mencerminkan prioritas penggunaan.</p>
+      </div>
+      <div class="bobot-table-wrap reveal">
+        <div class="table-wrap">
+          <table id="tbl-bobot"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOH INTERAKTIF -->
+  <section class="section sec-has-3d" style="background:var(--surface2)">
+    <div class="sec-3d-bg bg-sim" aria-hidden="true">
+      <div class="bg-grid-floor sim-floor"></div>
+      <div class="bg-cube sim-cube smc-1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-cube sim-cube smc-2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bg-float-tile sim-diamond sd-1"></div>
+      <div class="bg-float-tile sim-diamond sd-2"></div>
+    </div>
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Simulasi</div>
+        <h2 class="section-title">Coba hitung sendiri</h2>
+        <p class="section-sub">Pilih kategori, atur budget, dan lihat TOPSIS bekerja secara langsung di halaman pemilihan.</p>
+      </div>
+      <div class="sim-cta reveal">
+        <div class="sim-steps">
+          <div class="sim-step">
+            <div class="ss-num">1</div>
+            <span>Pilih kategori penggunaan</span>
+          </div>
+          <div class="ss-arrow">→</div>
+          <div class="sim-step">
+            <div class="ss-num">2</div>
+            <span>Tentukan budget maksimum</span>
+          </div>
+          <div class="ss-arrow">→</div>
+          <div class="sim-step">
+            <div class="ss-num">3</div>
+            <span>Lihat hasil + detail perhitungan</span>
+          </div>
+        </div>
+        <a href="pemilihan.html" class="btn btn-primary btn-lg mt-3">Coba Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>PilihLap</strong> &mdash; Sistem Rekomendasi Berbasis TOPSIS</p>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/perhitungan.js"></script>
+</body>
+</html>
